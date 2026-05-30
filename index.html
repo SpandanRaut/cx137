@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CXA137 — Anatomy & Physiology Flashcards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <span class="logo">🫀</span>
+        <div>
+          <h1>CXA137 Flashcards</h1>
+          <p class="subtitle">Anatomy &amp; Physiology for Health Care — Exam Revision</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <select id="module-filter">
+          <option value="all">All modules</option>
+          <option value="1">Module 1 — Orientation &amp; Homeostasis</option>
+          <option value="2">Module 2 — Musculoskeletal</option>
+          <option value="3">Module 3 — Cardiovascular</option>
+          <option value="4">Module 4 — Respiratory</option>
+          <option value="5">Module 5 — Immunity &amp; Blood</option>
+          <option value="6">Module 6 — Nervous System</option>
+          <option value="7">Module 7 — Endocrine</option>
+          <option value="8">Module 8 — Digestive</option>
+          <option value="9">Module 9 — Genitourinary</option>
+        </select>
+        <select id="deck-filter">
+          <option value="all">All cards</option>
+          <option value="unsure">Still learning only</option>
+        </select>
+        <button id="shuffle-btn" class="btn-ghost">⇄ Shuffle</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="stats-row">
+      <div class="stat-pill known" id="b-know">0 known</div>
+      <div class="stat-pill unsure" id="b-unsure">0 still learning</div>
+      <div class="stat-pill neutral" id="b-left">60 to go</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="prog-text">Card 1 of 60</span>
+        <span id="score-text">0% known</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="prog-fill"></div>
+      </div>
+    </div>
+
+    <div class="scene" id="scene">
+      <div class="card-wrap" id="card-wrap">
+        <div class="face face-front">
+          <div class="face-top">
+            <span class="module-tag" id="mod-tag">Module 1</span>
+            <span class="card-counter" id="card-counter">1 / 60</span>
+          </div>
+          <div class="face-body">
+            <p class="label-hint">Question</p>
+            <p class="q-text" id="q-text">Loading…</p>
+          </div>
+          <div class="face-foot">
+            <button class="btn-reveal" id="reveal-btn" onclick="flipCard()">Tap to reveal answer ↓</button>
+          </div>
+        </div>
+        <div class="face face-back">
+          <div class="face-top">
+            <span class="module-tag" id="mod-tag-back">Module 1</span>
+            <span class="card-counter" id="card-counter-back">1 / 60</span>
+          </div>
+          <div class="face-body">
+            <p class="label-hint">Answer</p>
+            <p class="a-text" id="a-text"></p>
+          </div>
+          <div class="face-foot actions-row" id="action-btns">
+            <button class="btn-unsure" onclick="markCard(false)">Still learning</button>
+            <button class="btn-know" onclick="markCard(true)">Got it ✓</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-nav" onclick="prevCard()">← Prev</button>
+      <button class="btn-nav" onclick="nextCard()">Next →</button>
+    </div>
+
+    <div class="module-grid" id="module-grid"></div>
+  </main>
+
+  <footer>
+    <p>CXA137 · Semester 1, 2026 · University of Tasmania · Built for exam revision</p>
+  </footer>
+
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
